@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,               
+  "name": "Quick Browse Movie Rating",   
+  "version": "1.0",                   
+  "description": "Shows IMDB, RottenTomatoes, Google ratings & LLM based rating on Genre on Netflix, Prime & Hotstar etc.",
+
+  "permissions": ["tabs", "scripting", "activeTab"],
+
+  "host_permissions": [
+    "*://*.netflix.com/*",
+    "*://*.primevideo.com/*",
+    "*://*.hotstar.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.netflix.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.hotstar.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png"
+    }
+  },
+
+  "icons": {
+    "16": "icon.png"
+  }
+}
